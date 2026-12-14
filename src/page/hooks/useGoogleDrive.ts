@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { googleDriveService } from "@/src/services/googleDrive.service";
 import { useAuth } from "@/src/contexts/auth.context";
@@ -35,10 +35,12 @@ export const useGoogleDrive = (localJobs: Job[]) => {
         .map((job) => ({
           id: job.id,
           company: job.company,
+          role: job.role,
           platform: job.platform,
           date: job.date,
           status: job.status,
           notes: job.notes,
+          link: job.link ?? "",
         }))
         .sort((a, b) => a.id.localeCompare(b.id));
 
@@ -50,8 +52,8 @@ export const useGoogleDrive = (localJobs: Job[]) => {
       const fileId = await googleDriveService.findBackupFile();
       await googleDriveService.uploadFile(data, fileId || undefined);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["google-drive-data"] });
+    onSuccess: (data) => {
+      queryClient.setQueryData(["google-drive-data"], data);
     },
   });
 
@@ -63,8 +65,8 @@ export const useGoogleDrive = (localJobs: Job[]) => {
       }
       return await googleDriveService.downloadFile(fileId);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["google-drive-data"] });
+    onSuccess: (data) => {
+      queryClient.setQueryData(["google-drive-data"], data);
     },
   });
 

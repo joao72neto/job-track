@@ -1,7 +1,6 @@
 "use client";
 
 import JobItem from "./components/JobItem";
-import { autoUpdateJobs } from "./jobs.utils";
 import StatusFilter from "./components/StatusFilter";
 import SearchBar from "./components/SearchBar";
 import JobModal from "./components/JobModal";
@@ -111,7 +110,7 @@ const JobsPage = () => {
         try {
           const data = await pullFromDrive();
           if (data && Array.isArray(data)) {
-            setJobs(autoUpdateJobs(data));
+            setJobs(data);
             showSuccess({
               title: "Restauração Concluída",
               message: "Seus dados foram restaurados com sucesso!",
