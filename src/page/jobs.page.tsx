@@ -60,6 +60,11 @@ const JobsPage = () => {
     showDanger,
   });
 
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleDeleteClick = (id: string) => {
     showDanger({
       title: "Excluir Vaga",
@@ -206,7 +211,7 @@ const JobsPage = () => {
               <Pagination
                 currentPage={currentPage}
                 totalPages={totalPages}
-                onPageChange={setCurrentPage}
+                onPageChange={handlePageChange}
                 className="mt-4"
               />
             </>
